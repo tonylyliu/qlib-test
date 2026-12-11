@@ -1,0 +1,32 @@
+[project]
+name = "test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "torch>=2.7.0",          # 添加：Blackwell 需要 2.7+
+    "torchvision",
+    "torchaudio",
+]
+
+[project.scripts]
+test = "test:main"
+qlib_signal_demo = "test.qlib_signal_demo:main"
+build_qlib_from_ibkr = "test.build_qlib_from_ibkr:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]             # 关键：告诉 uv 这些包从 pytorch 索引取
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+torchaudio = { index = "pytorch" }
